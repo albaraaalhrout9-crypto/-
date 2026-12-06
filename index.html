@@ -1,1 +1,738 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مصلحون — نظام تتبع النقاط</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #d97706;
+      --accent-light: #fef3c7;
+      --danger: #dc2626;
+      --danger-light: #fee2e2;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+      --radius: 16px;
+    }
 
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Cairo', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding-bottom: 48px;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 24px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .header-inner {
+      max-width: 980px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand h1 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand p {
+      font-size: 0.92rem;
+      opacity: 0.9;
+    }
+
+    .status-pill {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: #4ade80;
+    }
+
+    .container {
+      max-width: 980px;
+      margin: 24px auto 0;
+      padding: 0 16px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      border: none;
+      background: var(--card);
+      color: var(--text);
+      padding: 11px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+      border: 1px solid var(--border);
+      transition: 0.2s;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 18px;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.03);
+    }
+
+    .stat-card span {
+      display: block;
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-card strong {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow);
+      margin-bottom: 20px;
+    }
+
+    .card h2 {
+      font-size: 1.2rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+      color: var(--primary-dark);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    label {
+      display: block;
+      font-size: 0.88rem;
+      font-weight: 700;
+      margin-bottom: 5px;
+      color: var(--text);
+    }
+
+    input, select {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+
+    input:focus, select:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(15, 118, 110, 0.14);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.18s;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-gold {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(0.95);
+    }
+
+    .btn-soft {
+      background: var(--primary-light);
+      color: var(--primary-dark);
+    }
+
+    .btn-danger {
+      background: var(--danger-light);
+      color: var(--danger);
+    }
+
+    .student-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .student-item {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      border: 1px solid var(--border);
+      background: #fafcfb;
+    }
+
+    .student-meta {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .rank-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      display: grid;
+      place-items: center;
+      font-size: 0.95rem;
+    }
+
+    .student-name {
+      font-weight: 800;
+      font-size: 1.02rem;
+    }
+
+    .student-group {
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .student-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .points-pill {
+      background: var(--accent-light);
+      color: #92400e;
+      font-weight: 800;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.92rem;
+      min-width: 78px;
+      text-align: center;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      z-index: 9999;
+      box-shadow: var(--shadow);
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 28px 12px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <h1>مصلحون</h1>
+        <p>نظام متابعة نقاط الطلاب والمجموعات والحفظ</p>
+      </div>
+      <div class="status-pill">
+        <span class="dot" id="connDot"></span>
+        <span id="connText">متصل بـ Firestore</span>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div class="nav-tabs">
+      <button class="tab-btn active" id="tabBoard" onclick="switchTab('board')">لوحة النقاط والمتابعة</button>
+      <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">لوحة المشرف (2027)</button>
+    </div>
+
+    <!-- الإحصائيات العامة -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <span>عدد الطلاب / المجموعات</span>
+        <strong id="totalStudents">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>إجمالي النقاط</span>
+        <strong id="totalPoints">0</strong>
+      </div>
+      <div class="stat-card">
+        <span>الأعلى نقاطاً</span>
+        <strong id="topStudent">—</strong>
+      </div>
+    </section>
+
+    <!-- تبويب لوحة النقاط -->
+    <section id="boardSection">
+      <div class="card">
+        <h2>تسجيل سريع للنقاط</h2>
+        <div class="form-row">
+          <div>
+            <label for="quickSelect">اختر الطالب أو المجموعة</label>
+            <select id="quickSelect"></select>
+          </div>
+          <div>
+            <label for="quickReason">نوع الإنجاز (اختياري)</label>
+            <input type="text" id="quickReason" placeholder="مثال: حفظ صفحة / نصف صفحة / مشاركة" />
+          </div>
+        </div>
+        <div class="student-actions">
+          <button class="btn btn-soft" onclick="addQuickPoints(5)">+5 نقاط (نصف صفحة)</button>
+          <button class="btn btn-primary" onclick="addQuickPoints(10)">+10 نقاط (صفحة كاملة)</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>ترتيب الطلاب والمجموعات</h2>
+        <div class="form-row">
+          <div>
+            <input type="text" id="searchInput" placeholder="ابحث بالاسم أو المجموعة..." oninput="renderBoard()" />
+          </div>
+          <div>
+            <select id="groupFilter" onchange="renderBoard()">
+              <option value="ALL">جميع المجموعات</option>
+            </select>
+          </div>
+        </div>
+        <div id="boardList" class="student-list"></div>
+      </div>
+    </section>
+
+    <!-- تبويب لوحة المشرف -->
+    <section id="adminSection" class="hidden">
+      <div class="card" id="adminLoginCard">
+        <h2>دخول المشرف</h2>
+        <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 12px;">
+          أدخل كلمة مرور المشرف للوصول إلى أدوات الإدارة والتعديل.
+        </p>
+        <div class="form-row">
+          <div>
+            <label for="adminPassInput">كلمة المرور</label>
+            <input type="password" id="adminPassInput" placeholder="أدخل كلمة المرور" onkeydown="if(event.key==='Enter') unlockAdmin()" />
+          </div>
+        </div>
+        <button class="btn btn-primary" onclick="unlockAdmin()">دخول</button>
+      </div>
+
+      <div id="adminPanelContent" class="hidden">
+        <div class="card">
+          <h2>إضافة طالب أو مجموعة جديدة</h2>
+          <div class="form-row">
+            <div>
+              <label for="newName">الاسم</label>
+              <input type="text" id="newName" placeholder="اسم الطالب أو المجموعة" />
+            </div>
+            <div>
+              <label for="newGroup">المجموعة</label>
+              <input type="text" id="newGroup" placeholder="مثال: المجموعة الأولى" />
+            </div>
+            <div>
+              <label for="newPoints">نقاط ابتدائية</label>
+              <input type="number" id="newPoints" value="0" min="0" />
+            </div>
+          </div>
+          <button class="btn btn-primary" onclick="addStudent()">إضافة إلى القائمة</button>
+        </div>
+
+        <div class="card">
+          <h2>إدارة النقاط والحذف</h2>
+          <div id="adminList" class="student-list"></div>
+        </div>
+
+        <div class="card">
+          <h2>إعدادات المشرف</h2>
+          <div class="student-actions">
+            <button class="btn btn-danger" onclick="resetAllPoints()">تصفير جميع النقاط</button>
+            <button class="btn btn-soft" onclick="lockAdmin()">قفل لوحة المشرف</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast hidden"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import {
+      getFirestore,
+      collection,
+      doc,
+      addDoc,
+      updateDoc,
+      deleteDoc,
+      onSnapshot,
+      writeBatch,
+      getDocs
+    } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      projectId: "muslihon"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getFirestore(app);
+    const studentsCol = collection(db, "students");
+
+    const ADMIN_PASS = "2027";
+    let isAdminUnlocked = false;
+    let students = [];
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(showToast._t);
+      showToast._t = setTimeout(() => el.classList.add("hidden"), 2500);
+    }
+
+    window.switchTab = function(tab) {
+      const boardTab = document.getElementById("tabBoard");
+      const adminTab = document.getElementById("tabAdmin");
+      const boardSec = document.getElementById("boardSection");
+      const adminSec = document.getElementById("adminSection");
+
+      if (tab === "board") {
+        boardTab.classList.add("active");
+        adminTab.classList.remove("active");
+        boardSec.classList.remove("hidden");
+        adminSec.classList.add("hidden");
+      } else {
+        adminTab.classList.add("active");
+        boardTab.classList.remove("active");
+        adminSec.classList.remove("hidden");
+        boardSec.classList.add("hidden");
+      }
+    };
+
+    window.unlockAdmin = function() {
+      const val = document.getElementById("adminPassInput").value.trim();
+      if (val === ADMIN_PASS) {
+        isAdminUnlocked = true;
+        document.getElementById("adminLoginCard").classList.add("hidden");
+        document.getElementById("adminPanelContent").classList.remove("hidden");
+        document.getElementById("adminPassInput").value = "";
+        showToast("تم فتح لوحة المشرف بنجاح");
+        renderAdminList();
+      } else {
+        showToast("كلمة المرور غير صحيحة");
+      }
+    };
+
+    window.lockAdmin = function() {
+      isAdminUnlocked = false;
+      document.getElementById("adminLoginCard").classList.remove("hidden");
+      document.getElementById("adminPanelContent").classList.add("hidden");
+      showToast("تم قفل لوحة المشرف");
+    };
+
+    window.addStudent = async function() {
+      const nameEl = document.getElementById("newName");
+      const groupEl = document.getElementById("newGroup");
+      const ptsEl = document.getElementById("newPoints");
+
+      const name = nameEl.value.trim();
+      const group = groupEl.value.trim() || "عام";
+      const points = Math.max(0, parseInt(ptsEl.value, 10) || 0);
+
+      if (!name) {
+        showToast("يرجى إدخال الاسم أولاً");
+        return;
+      }
+
+      try {
+        await addDoc(studentsCol, {
+          name,
+          group,
+          points,
+          lastReason: "تسجيل جديد",
+          updatedAt: Date.now()
+        });
+        nameEl.value = "";
+        ptsEl.value = "0";
+        showToast("تمت الإضافة بنجاح");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر الحفظ، تحقق من إعدادات Firestore");
+      }
+    };
+
+    window.adjustPoints = async function(id, delta, reasonText = "") {
+      const student = students.find(s => s.id === id);
+      if (!student) return;
+
+      const nextPoints = Math.max(0, (Number(student.points) || 0) + delta);
+      const actualDelta = nextPoints - (Number(student.points) || 0);
+
+      try {
+        await updateDoc(doc(db, "students", id), {
+          points: nextPoints,
+          lastReason: reasonText || (actualDelta >= 0 ? `+${actualDelta} نقاط` : `${actualDelta} نقاط`),
+          updatedAt: Date.now()
+        });
+        showToast(`تم تحديث نقاط ${student.name}`);
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء تحديث النقاط");
+      }
+    };
+
+    window.addQuickPoints = async function(pts) {
+      const sel = document.getElementById("quickSelect");
+      const reason = document.getElementById("quickReason").value.trim();
+      if (!sel.value) {
+        showToast("اختر طالباً أو مجموعة أولاً");
+        return;
+      }
+      await adjustPoints(sel.value, pts, reason || `+${pts} نقاط`);
+      document.getElementById("quickReason").value = "";
+    };
+
+    window.deleteStudent = async function(id, name) {
+      if (!confirm(`هل أنت متأكد من حذف "${name}"؟`)) return;
+      try {
+        await deleteDoc(doc(db, "students", id));
+        showToast("تم الحذف");
+      } catch (err) {
+        console.error(err);
+        showToast("تعذر الحذف");
+      }
+    };
+
+    window.resetAllPoints = async function() {
+      if (!confirm("هل تريد تصفير نقاط جميع الطلاب والمجموعات؟")) return;
+      try {
+        const snap = await getDocs(studentsCol);
+        const batch = writeBatch(db);
+        snap.forEach(d => {
+          batch.update(d.ref, { points: 0, lastReason: "تصفير النقاط", updatedAt: Date.now() });
+        });
+        await batch.commit();
+        showToast("تم تصفير جميع النقاط");
+      } catch (err) {
+        console.error(err);
+        showToast("حدث خطأ أثناء التصفير");
+      }
+    };
+
+    function updateStats() {
+      const count = students.length;
+      const sum = students.reduce((acc, s) => acc + (Number(s.points) || 0), 0);
+      const sorted = [...students].sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
+
+      document.getElementById("totalStudents").textContent = count;
+      document.getElementById("totalPoints").textContent = sum;
+      document.getElementById("topStudent").textContent = sorted.length ? `${sorted[0].name} (${sorted[0].points})` : "—";
+    }
+
+    function updateSelectors() {
+      const quickSel = document.getElementById("quickSelect");
+      const currentQuick = quickSel.value;
+      quickSel.innerHTML = `<option value="">-- اختر --</option>` + students
+        .map(s => `<option value="${s.id}">${escapeHtml(s.name)} (${escapeHtml(s.group || "عام")})</option>`)
+        .join("");
+      if (students.some(s => s.id === currentQuick)) {
+        quickSel.value = currentQuick;
+      }
+
+      const groupFilter = document.getElementById("groupFilter");
+      const currentGroup = groupFilter.value;
+      const groups = [...new Set(students.map(s => s.group || "عام"))];
+      groupFilter.innerHTML = `<option value="ALL">جميع المجموعات</option>` + groups
+        .map(g => `<option value="${escapeHtml(g)}">${escapeHtml(g)}</option>`)
+        .join("");
+      if (groups.includes(currentGroup)) {
+        groupFilter.value = currentGroup;
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    window.renderBoard = function() {
+      const query = (document.getElementById("searchInput").value || "").trim().toLowerCase();
+      const groupVal = document.getElementById("groupFilter").value;
+      const listEl = document.getElementById("boardList");
+
+      const sorted = [...students].sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
+      const filtered = sorted.filter(s => {
+        const matchesQuery = !query ||
+          String(s.name || "").toLowerCase().includes(query) ||
+          String(s.group || "").toLowerCase().includes(query);
+        const matchesGroup = groupVal === "ALL" || (s.group || "عام") === groupVal;
+        return matchesQuery && matchesGroup;
+      });
+
+      if (!filtered.length) {
+        listEl.innerHTML = `<div class="empty-state">لا توجد بيانات مطابقة حالياً. أضف طالباً أو مجموعة من لوحة المشرف (2027).</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map((s, idx) => `
+        <div class="student-item">
+          <div class="student-meta">
+            <div class="rank-badge">${idx + 1}</div>
+            <div>
+              <div class="student-name">${escapeHtml(s.name)}</div>
+              <div class="student-group">المجموعة: ${escapeHtml(s.group || "عام")}${s.lastReason ? ` • آخر تحديث: ${escapeHtml(s.lastReason)}` : ""}</div>
+            </div>
+          </div>
+          <div class="student-actions">
+            <span class="points-pill">${Number(s.points) || 0} نقطة</span>
+            <button class="btn btn-soft" onclick="adjustPoints('${s.id}', 5, '+5 نقاط')">+5</button>
+            <button class="btn btn-primary" onclick="adjustPoints('${s.id}', 10, '+10 نقاط')">+10</button>
+          </div>
+        </div>
+      `).join("");
+    };
+
+    function renderAdminList() {
+      if (!isAdminUnlocked) return;
+      const adminListEl = document.getElementById("adminList");
+      if (!students.length) {
+        adminListEl.innerHTML = `<div class="empty-state">لا يوجد طلاب أو مجموعات مسجلة بعد.</div>`;
+        return;
+      }
+
+      adminListEl.innerHTML = students.map(s => `
+        <div class="student-item">
+          <div class="student-meta">
+            <div>
+              <div class="student-name">${escapeHtml(s.name)}</div>
+              <div class="student-group">المجموعة: ${escapeHtml(s.group || "عام")} • النقاط الحالية: <strong>${Number(s.points) || 0}</strong></div>
+            </div>
+          </div>
+          <div class="student-actions">
+            <button class="btn btn-soft" onclick="adjustPoints('${s.id}', 5)">+5</button>
+            <button class="btn btn-primary" onclick="adjustPoints('${s.id}', 10)">+10</button>
+            <button class="btn btn-gold" onclick="adjustPoints('${s.id}', -5)">-5</button>
+            <button class="btn btn-danger" onclick="deleteStudent('${s.id}', '${escapeHtml(s.name)}')">حذف</button>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    onSnapshot(studentsCol, (snapshot) => {
+      document.getElementById("connDot").style.background = "#4ade80";
+      document.getElementById("connText").textContent = "متصل بـ Firestore";
+      students = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+      updateStats();
+      updateSelectors();
+      renderBoard();
+      renderAdminList();
+    }, (error) => {
+      console.error(error);
+      document.getElementById("connDot").style.background = "#f87171";
+      document.getElementById("connText").textContent = "تحقق من اتصال Firestore";
+    });
+  </script>
+</body>
+</html>
