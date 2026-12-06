@@ -349,7 +349,6 @@
       <button class="tab-btn" id="tabAdmin" onclick="switchTab('admin')">لوحة المشرف (2027)</button>
     </div>
 
-    <!-- الإحصائيات العامة -->
     <section class="stats-grid">
       <div class="stat-card">
         <span>عدد الطلاب / المجموعات</span>
@@ -365,7 +364,6 @@
       </div>
     </section>
 
-    <!-- تبويب لوحة النقاط -->
     <section id="boardSection">
       <div class="card">
         <h2>تسجيل سريع للنقاط</h2>
@@ -401,7 +399,6 @@
       </div>
     </section>
 
-    <!-- تبويب لوحة المشرف -->
     <section id="adminSection" class="hidden">
       <div class="card" id="adminLoginCard">
         <h2>دخول المشرف</h2>
@@ -470,7 +467,13 @@
     } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
     const firebaseConfig = {
-      projectId: "muslihon"
+      apiKey: "AIzaSyDK-K7PLecSz40exEyie29GuFcpYr3mORw",
+      authDomain: "muslihon.firebaseapp.com",
+      projectId: "muslihon",
+      storageBucket: "muslihon.firebasestorage.app",
+      messagingSenderId: "639971689475",
+      appId: "1:639971689475:web:3021efcbb2166ae508ba36",
+      measurementId: "G-8KBR01R1T0"
     };
 
     const app = initializeApp(firebaseConfig);
